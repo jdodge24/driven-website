@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — DRIVEN</title>
-  <meta name="description" content="DRIVEN privacy policy — how we collect, use, and protect your data." />
+  <meta name="description" content="DRIVEN privacy policy — what we collect, where it goes, and how to delete it." />
+  <link rel="canonical" href="https://driven.coach/privacy" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -97,6 +98,7 @@
       font-size: 15px;
       margin-bottom: 14px;
     }
+    strong { color: var(--white); font-weight: 600; }
     ul {
       list-style: none;
       margin-bottom: 14px;
@@ -128,6 +130,16 @@
       margin-top: 24px;
     }
     .contact-card p { margin-bottom: 4px; }
+    .lede {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 48px;
+    }
+    .lede p { font-size: 16px; }
+    .lede p:last-child { margin-bottom: 0; }
     footer {
       text-align: center;
       padding: 40px;
@@ -137,6 +149,10 @@
       letter-spacing: 1px;
     }
     footer a { color: var(--gray); }
+    @media (max-width: 600px) {
+      nav { padding: 16px 20px; }
+      main { padding: 100px 20px 60px; }
+    }
   </style>
 </head>
 <body>
@@ -149,90 +165,93 @@
   <main>
     <p class="page-label">Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: April 8, 2026</p>
+    <p class="updated">Last updated: September 11, 2026</p>
 
-    <section>
-      <h2>Overview</h2>
-      <p>DRIVEN ("we", "our", or "us") is a daily execution system for high performers. We take your privacy seriously. This policy explains what data we collect, how we use it, and your rights.</p>
-      <p>We do not sell your personal data. We do not monetize your information. We use it to run the coaching system you signed up for.</p>
-    </section>
+    <div class="lede">
+      <p>DRIVEN is a daily execution system. To run it, we store what you write and send some of it to services that do specific jobs — generating your coaching pulse, transcribing your voice, delivering reminders, handling your subscription.</p>
+      <p><strong>We do not sell your data, rent it, trade it, or use it for advertising.</strong> You can delete your account and everything in it from inside the app, in under a minute, without asking us.</p>
+    </div>
 
     <section>
       <h2>What We Collect</h2>
-      <p>When you use DRIVEN, we collect:</p>
       <ul>
-        <li><strong>Account information</strong> — your name and email address when you create an account</li>
-        <li><strong>Profile data</strong> — your identity statement, your why, and your limitless dream (things you write during onboarding)</li>
-        <li><strong>Check-in responses</strong> — your answers during morning setup, midday reset, and daily exchange sessions</li>
-        <li><strong>Voice transcripts</strong> — text transcriptions of your voice coaching sessions. Audio is not stored; only the text transcript.</li>
-        <li><strong>Execution queue data</strong> — tasks, categories, and completion status you create in the app</li>
-        <li><strong>Usage data</strong> — session timestamps, streak counts, notification preferences, and app settings</li>
-        <li><strong>Device data</strong> — FCM push notification token for delivering reminders</li>
+        <li><strong>Account</strong> — your email address and the name you enter.</li>
+        <li><strong>What you write</strong> — identity statements, your why, your limitless dream, your three daily check-ins, wins and non-negotiables, and your execution queue: tasks, domains, schedules, completion.</li>
+        <li><strong>Progress</strong> — streaks, check-in timestamps, reminder times, app settings.</li>
+        <li><strong>Device</strong> — a push notification token, so reminders reach your phone.</li>
+        <li><strong>Subscription</strong> — whether your subscription is active, which product, when it renews or expires.</li>
       </ul>
+      <p><strong>DRIVEN asks for two permissions and no others: microphone and camera.</strong> The microphone is used when you capture something by voice. The camera is never used — the permission exists only because a video-capable library is bundled with the app. We do not request or collect location, contacts, photos, calendar, health or motion data.</p>
     </section>
 
     <section>
-      <h2>How We Use Your Data</h2>
-      <ul>
-        <li>To power your AI coaching sessions — your context and history help Claude ask better questions and hold you accountable</li>
-        <li>To generate your daily coaching pulse — a personalized insight based on your check-in responses</li>
-        <li>To track your streak and progress over time</li>
-        <li>To send you push notifications at your chosen check-in times</li>
-        <li>To generate coach summaries if you have a human coach using DRIVEN</li>
-        <li>To improve the product — anonymized, aggregated usage patterns only</li>
-      </ul>
-      <p>We never use your voice transcripts or check-in responses for advertising or share them with third parties for their own use.</p>
+      <h2>Analytics</h2>
+      <p><strong>DRIVEN has no analytics SDK, no crash-reporting SDK, and no performance-monitoring SDK. We do not track you across apps or websites.</strong></p>
     </section>
 
     <section>
-      <h2>Data Storage</h2>
+      <h2>Where Your Data Goes, And Why</h2>
       <ul>
-        <li><strong>Firebase / Google Cloud</strong> — your account, check-in data, execution queue, and pulse responses are stored in Firebase Firestore (Google Cloud, us-central1 region)</li>
-        <li><strong>Hetzner Cloud (Germany)</strong> — our voice coaching server processes real-time voice sessions. Transcripts are generated and forwarded to Firebase; raw audio is not retained.</li>
-        <li>Data is encrypted in transit (TLS) and at rest (AES-256 via Firebase defaults)</li>
+        <li><strong>Anthropic (Claude)</strong> — your check-in text and recent history generate your daily coaching pulse and weekly review. This is the core of the product. Anthropic processes it to return that text and does not use it to train their models. <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">anthropic.com/privacy</a></li>
+        <li><strong>Deepgram</strong> — when you capture a task or a response by voice, the audio is sent to Deepgram and converted to text. <strong>We keep the text. The audio is never stored on our servers</strong> — it is held in memory for the length of the request and discarded. DRIVEN has no file storage of any kind. <a href="https://deepgram.com/privacy" target="_blank" rel="noopener">deepgram.com/privacy</a></li>
+        <li><strong>Google Firebase</strong> — your account, everything you write, and your subscription status are stored in Firebase Firestore, in Google Cloud's us-central1 region (United States). Firebase Cloud Messaging delivers your reminders. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+        <li><strong>Apple and RevenueCat</strong> — your subscription is purchased through Apple. Apple handles payment; <strong>we never see your card, billing address, or Apple ID.</strong> RevenueCat tells us whether your subscription is active. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></li>
+        <li><strong>Resend</strong> — sends transactional email, including the coach summary described below. <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">resend.com/privacy</a></li>
       </ul>
+      <p>Everything is encrypted in transit (TLS) and at rest.</p>
     </section>
 
     <section>
-      <h2>Third-Party Services</h2>
-      <p>DRIVEN uses the following services to deliver its functionality:</p>
+      <h2>Voice Coaching</h2>
+      <p><strong>Voice coaching is not part of the current subscription.</strong> If and when you use it, your spoken words pass through four services:</p>
       <ul>
-        <li><strong>Anthropic (Claude AI)</strong> — powers the AI coaching conversations. Your messages are sent to Anthropic's API to generate responses. Anthropic's privacy policy: <a href="https://www.anthropic.com/privacy" target="_blank">anthropic.com/privacy</a></li>
-        <li><strong>OpenAI (Whisper)</strong> — used for voice transcription during voice sessions. Audio clips are sent to OpenAI's API and transcribed to text. OpenAI's privacy policy: <a href="https://openai.com/privacy" target="_blank">openai.com/privacy</a></li>
-        <li><strong>Resend</strong> — used to deliver transactional emails (waitlist confirmation, coach summaries). Resend's privacy policy: <a href="https://resend.com/privacy" target="_blank">resend.com/privacy</a></li>
-        <li><strong>Google Firebase</strong> — authentication, database, and push notifications. Google's privacy policy: <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></li>
+        <li><strong>LiveKit</strong> — carries the real-time audio between your device and the coach. <a href="https://livekit.io/legal/privacy-policy" target="_blank" rel="noopener">livekit.io/privacy</a></li>
+        <li><strong>Deepgram (Nova-3)</strong> — converts your speech to text. <a href="https://deepgram.com/privacy" target="_blank" rel="noopener">deepgram.com/privacy</a></li>
+        <li><strong>Anthropic (Claude)</strong> — generates the coach's replies. <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">anthropic.com/privacy</a></li>
+        <li><strong>Cartesia (Sonic-3)</strong> — converts those replies into the coach's voice. <a href="https://cartesia.ai/legal/privacy" target="_blank" rel="noopener">cartesia.ai/privacy</a></li>
       </ul>
+      <p>Voice activity detection runs locally inside our own coaching service and is not sent anywhere.</p>
     </section>
 
     <section>
-      <h2>Data Retention</h2>
-      <p>We retain your data for as long as your account is active. If you request deletion, we will remove your account and associated data within 30 days. Check-in transcripts and coaching data are deleted as part of account deletion.</p>
+      <h2>Sharing With A Coach</h2>
+      <p>If you enter a coach's email address in DRIVEN, <strong>we will email that person a summary of your week, every week, automatically.</strong></p>
+      <p>It contains your name, your identity statement, your why, your limitless dream, how many days you checked in, your non-negotiable hit rate, how many wins you completed, and <strong>a daily log of your check-in entries for that week.</strong> That is a substantial amount of what you wrote.</p>
+      <p><strong>Nothing is shared until you enter an email address, and clearing that field stops it.</strong> No one else receives your check-ins, ever.</p>
+    </section>
+
+    <section>
+      <h2>Deleting Your Account</h2>
+      <p><strong>Settings → Delete Account.</strong> Immediate — no email, no waiting period, no request to us.</p>
+      <p>It removes: your check-ins; weekly reviews; coaching sessions; stats; your execution queue, every domain and task in it; identity history; session readiness data; waitlist entries; your profile; and your login itself.</p>
+      <p>If a coach recorded a session with you, that recording is theirs — we sever your name and email from it rather than destroying their record.</p>
+      <p><strong>Deleting your DRIVEN account does not cancel your Apple subscription.</strong> Only you can: Settings → your name → Subscriptions. Cancel there as well, or Apple will keep billing you.</p>
+    </section>
+
+    <section>
+      <h2>What We Don't Do</h2>
+      <p>We don't sell, rent, or trade your data. We don't use what you write for advertising. We don't share your check-ins with anyone except a coach you deliberately add. We don't build a profile of you for anyone else's benefit.</p>
     </section>
 
     <section>
       <h2>Your Rights</h2>
       <ul>
-        <li>Request a copy of all data we hold about you</li>
-        <li>Request correction of inaccurate data</li>
-        <li>Request deletion of your account and all associated data</li>
-        <li>Opt out of push notifications at any time via your device settings</li>
+        <li>Ask for a copy of your data.</li>
+        <li>Ask us to correct it.</li>
+        <li>Delete it yourself in the app, at any time.</li>
+        <li>Turn reminders off in your device settings.</li>
       </ul>
-      <p>To exercise any of these rights, email us at <a href="mailto:justin@driven.coach">justin@driven.coach</a>.</p>
+      <p>Email <a href="mailto:justin@driven.coach">justin@driven.coach</a> — we respond within 5 business days.</p>
     </section>
 
     <section>
       <h2>Children</h2>
-      <p>DRIVEN is not intended for users under the age of 18. We do not knowingly collect personal information from minors. If you believe a minor has created an account, contact us and we will remove it promptly.</p>
+      <p>DRIVEN is for adults. It isn't intended for anyone under 18, and we don't knowingly collect information from minors. If you believe a minor has created an account, contact us and we will remove it promptly.</p>
     </section>
 
     <section>
-      <h2>No Data Selling</h2>
-      <p>We do not sell, rent, or trade your personal information to third parties. Your data is used exclusively to operate and improve DRIVEN.</p>
-    </section>
-
-    <section>
-      <h2>Changes to This Policy</h2>
-      <p>We may update this policy as the product evolves. Material changes will be communicated in the app. The date at the top of this page reflects the most recent update.</p>
+      <h2>Changes To This Policy</h2>
+      <p>We'll update this as the product changes, and the date at the top will say when. Material changes will be surfaced in the app.</p>
     </section>
 
     <section>

@@ -165,7 +165,7 @@
   <main>
     <p class="page-label">Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: September 11, 2026</p>
+    <p class="updated">Last updated: November 28, 2026</p>
 
     <div class="lede">
       <p>DRIVEN is a daily execution system. To run it, we store what you write and send some of it to services that do specific jobs — generating your coaching pulse, transcribing your voice, delivering reminders, handling your subscription.</p>
@@ -181,12 +181,30 @@
         <li><strong>Device</strong> — a push notification token, so reminders reach your phone.</li>
         <li><strong>Subscription</strong> — whether your subscription is active, which product, when it renews or expires.</li>
       </ul>
-      <p><strong>DRIVEN asks for two permissions and no others: microphone and camera.</strong> The microphone is used when you capture something by voice. The camera is never used — the permission exists only because a video-capable library is bundled with the app. We do not request or collect location, contacts, photos, calendar, health or motion data.</p>
+
     </section>
 
     <section>
-      <h2>Analytics</h2>
-      <p><strong>DRIVEN has no analytics SDK, no crash-reporting SDK, and no performance-monitoring SDK. We do not track you across apps or websites.</strong></p>
+      <h2>Permissions On Your Phone</h2>
+      <p>DRIVEN uses your phone's own permission prompts. These are the ones it can ask for:</p>
+      <ul>
+        <li><strong>Microphone</strong> — when you capture something by voice or talk to your coach.</li>
+        <li><strong>Notifications</strong> — for your check-in reminders and the reminders you set.</li>
+        <li><strong>Calendar</strong> — only if you turn on a calendar feature in Settings. DRIVEN reads the calendars you choose, on your phone, to show your day and your free time, and can add the actions you schedule to a "DRIVEN" calendar. Event details stay on your phone unless you add an event as an action, or turn on "Share busy times with your coach", which sends start and end times only, never event names.</li>
+        <li><strong>Camera</strong> — never used. Your iPhone lists it because a library DRIVEN includes can handle video.</li>
+      </ul>
+      <p><strong>Only if you turn them on</strong> (not offered in the app yet):</p>
+      <ul>
+        <li><strong>Deep work (Android)</strong> — Usage access, so DRIVEN can see which app is open during a focus block you start, and "Display over other apps", so its back-to-work screen can come up over the apps you picked. Which apps you open stays on your phone; DRIVEN keeps only totals: how long the block ran and how many actions you executed in it.</li>
+        <li><strong>Text messages</strong> — not a phone permission: the mobile number you enter yourself. See Text Messages (SMS) below.</li>
+      </ul>
+      <p>DRIVEN does not ask for your location, contacts, photos, health or motion data.</p>
+    </section>
+
+    <section>
+      <h2>Analytics And Crash Reports</h2>
+      <p><strong>DRIVEN has no analytics SDK and no performance-monitoring SDK. We do not track you across apps or websites.</strong></p>
+      <p>When the app crashes or hits an error, Firebase Crashlytics sends us a report: the app version, the screen you were on, and the technical error. Text from your entries is removed before it is sent, and no account ID is attached.</p>
     </section>
 
     <section>
@@ -197,6 +215,7 @@
         <li><strong>Google Firebase</strong> — your account, everything you write, and your subscription status are stored in Firebase Firestore, in Google Cloud's us-central1 region (United States). Firebase Cloud Messaging delivers your reminders. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
         <li><strong>Apple and RevenueCat</strong> — your subscription is purchased through Apple. Apple handles payment; <strong>we never see your card, billing address, or Apple ID.</strong> RevenueCat tells us whether your subscription is active. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></li>
         <li><strong>Resend</strong> — sends transactional email, including the coach summary described below. <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">resend.com/privacy</a></li>
+        <li><strong>Twilio</strong> — if you turn on text messages, Twilio delivers them and passes your replies back to us. It receives your mobile number and the text of each message. <a href="https://www.twilio.com/legal/privacy" target="_blank" rel="noopener">twilio.com/legal/privacy</a></li>
       </ul>
       <p>Everything is encrypted in transit (TLS) and at rest.</p>
     </section>
@@ -211,6 +230,19 @@
         <li><strong>Cartesia (Sonic-3)</strong> — converts those replies into the coach's voice. <a href="https://cartesia.ai/legal/privacy" target="_blank" rel="noopener">cartesia.ai/privacy</a></li>
       </ul>
       <p>Voice activity detection runs locally inside our own coaching service and is not sent anywhere.</p>
+    </section>
+
+    <section>
+      <h2>Text Messages (SMS)</h2>
+      <p><strong>Text messages are off unless you turn them on</strong> in DRIVEN → Settings → Text messages from your coach, by entering your mobile number, agreeing to the consent line, and confirming a code we text to that number.</p>
+      <ul>
+        <li><strong>What we send</strong> — your check-in reminders, reminders for actions you scheduled, and your coach's replies when you text back.</li>
+        <li><strong>How often</strong> — up to your check-in times plus 2 a day, plus replies to texts you send us.</li>
+        <li><strong>What we keep</strong> — your mobile number, your consent (when and to what wording), and the texts sent and received, so your coach can follow the conversation. Your number is never shown to anyone else, including a coach you add.</li>
+        <li><strong>Stopping</strong> — reply <strong>STOP</strong> to any text, or turn texts off in Settings. They stop at once. Reply <strong>HELP</strong> for help. Message and data rates may apply.</li>
+        <li><strong>Deleting your account</strong> removes your number and your texts.</li>
+      </ul>
+      <p><strong>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.</strong> Text messaging opt-in data and consent are not shared with any third party. The only service that receives your number is Twilio, to deliver the messages.</p>
     </section>
 
     <section>
@@ -239,7 +271,7 @@
         <li>Ask for a copy of your data.</li>
         <li>Ask us to correct it.</li>
         <li>Delete it yourself in the app, at any time.</li>
-        <li>Turn reminders off in your device settings.</li>
+        <li>Turn reminders off in your device settings, and text messages off in DRIVEN's Settings or by replying STOP.</li>
       </ul>
       <p>Email <a href="mailto:justin@driven.coach">justin@driven.coach</a> — we respond within 5 business days.</p>
     </section>
